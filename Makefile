@@ -151,6 +151,17 @@ btrfs-devel-sync:
 	git read-tree --prefix=btrfs-devel/ -u $(BTRFS_TREE)
 	git commit -m "btrfs-devel: sync with kdave/btrfs-devel $$(date +%Y-%m-%d)"
 
+# ── xnulinux integration ─────────────────────────────────────────────────────
+
+# Verify the optional upstream checkout and its documented entry points. This
+# does not build or load kernel modules; that requires a supported arm64 host.
+xnulinux-check:
+	@test -f xnulinux/README.md || { echo "xnulinux submodule missing; run: git submodule update --init --recursive xnulinux"; exit 1; }
+	@test -x xnulinux/scripts/vm-xnu-build.sh
+	@test -x xnulinux/scripts/vm-xnu-rebuild.sh
+	@test -x xnulinux/scripts/xnulinux-boot.sh
+	@echo "xnulinux checkout and build/boot entry points are present. See docs/xnulinux-integration.md."
+
 # ── macos-vm helpers ─────────────────────────────────────────────────────────
 
 macos-vm-firmware:
