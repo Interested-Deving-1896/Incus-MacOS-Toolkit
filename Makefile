@@ -41,7 +41,7 @@ UNAME_S := $(shell uname -s 2>/dev/null || echo Linux)
         btrfs-dwarfs-check btrfs-dwarfs-fmt btrfs-dwarfs-devel \
         btrfs-devel-sync bdfs-vm-install bdfs-vm-provision \
         macos-vm-firmware macos-vm-opencore macos-vm-disk macos-vm-fetch \
-        macos-vm-boot macos-vm-headless
+        macos-vm-boot macos-vm-headless xnulinux-check
 
 # ── Top-level ────────────────────────────────────────────────────────────────
 
