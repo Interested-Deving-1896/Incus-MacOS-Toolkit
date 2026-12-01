@@ -1,3 +1,7 @@
 [submodule "compat/bsdcoreutils/upstream"]
 	path = compat/bsdcoreutils/upstream
 	url = https://github.com/DiegoMagdaleno/BSDCoreUtils.git
+
+[submodule "xnulinux"]
+	path = xnulinux
+	url = https://github.com/Interested-Deving-1896/xnulinux.git

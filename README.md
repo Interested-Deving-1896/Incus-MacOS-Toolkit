@@ -25,8 +25,9 @@ The project consists of four main components, each addressing specific functiona
 2. **linuxfs/**: Provides Linux filesystem access on macOS and Windows through a Go-based CLI.
 3. **compat/**: Offers compatibility tools for macOS and Linux, including utilities like `linuxify`, `mlsblk`, and `bsdcoreutils`.
 4. **btrfs-dwarfs/**: Combines BTRFS and DwarFS into a hybrid filesystem framework, including a kernel module and userspace tools.
+5. **xnulinux/**: Optional, independently maintained ARM64 Linux-hosted XNU/macOS runtime, linked as a Git submodule. It complements rather than replaces the Incus/QEMU VM backend.
 
-The components interact through shared build targets and dependencies defined in the `Makefile`. The `Makefile` provides common targets for building, testing, formatting, and installing the components. It also includes per-component targets for granular control. The `PREFIX` variable specifies the installation path, while `KDIR` points to the kernel build tree for the BTRFS+DwarFS module.
+The components interact through shared build targets and dependencies defined in the `Makefile`. The `xnulinux/` submodule retains its own build, kernel, hardware, and licensing requirements; see [docs/xnulinux-integration.md](docs/xnulinux-integration.md). The `Makefile` provides common targets for building, testing, formatting, and installing the components. It also includes per-component targets for granular control. The `PREFIX` variable specifies the installation path, while `KDIR` points to the kernel build tree for the BTRFS+DwarFS module.
 
 Directory structure:
 ```plaintext
@@ -37,6 +38,7 @@ Directory structure:
 ├── compat/              # Compatibility tools
 ├── linuxfs/             # Linux filesystem access CLI
 ├── macos-vm/            # macOS virtualization tools
+├── xnulinux/            # Optional XNU-on-Linux subsystem (Git submodule)
 ├── Makefile             # Build and installation rules
 ├── README.md            # Project documentation
 └── LICENSE              # Licensing information

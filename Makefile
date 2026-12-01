@@ -41,7 +41,7 @@ UNAME_S := $(shell uname -s 2>/dev/null || echo Linux)
         btrfs-dwarfs-check btrfs-dwarfs-fmt btrfs-dwarfs-devel \
         btrfs-devel-sync bdfs-vm-install bdfs-vm-provision \
         macos-vm-firmware macos-vm-opencore macos-vm-disk macos-vm-fetch \
-        macos-vm-boot macos-vm-headless
+        macos-vm-boot macos-vm-headless xnulinux-check
 
 # ── Top-level ────────────────────────────────────────────────────────────────
 
@@ -150,6 +150,17 @@ btrfs-devel-sync:
 	$(eval BTRFS_TREE := $(shell git ls-tree btrfs-devel/master fs/btrfs | awk '{print $$3}'))
 	git read-tree --prefix=btrfs-devel/ -u $(BTRFS_TREE)
 	git commit -m "btrfs-devel: sync with kdave/btrfs-devel $$(date +%Y-%m-%d)"
+
+# ── xnulinux integration ─────────────────────────────────────────────────────
+
+# Verify the optional upstream checkout and its documented entry points. This
+# does not build or load kernel modules; that requires a supported arm64 host.
+xnulinux-check:
+	@test -f xnulinux/README.md || { echo "xnulinux submodule missing; run: git submodule update --init --recursive xnulinux"; exit 1; }
+	@test -x xnulinux/scripts/vm-xnu-build.sh
+	@test -x xnulinux/scripts/vm-xnu-rebuild.sh
+	@test -x xnulinux/scripts/xnulinux-boot.sh
+	@echo "xnulinux checkout and build/boot entry points are present. See docs/xnulinux-integration.md."
 
 # ── macos-vm helpers ─────────────────────────────────────────────────────────
 
