@@ -1,0 +1,29 @@
+name: iOS CLI Safety Checks
+
+on:
+  pull_request:
+    paths:
+      - "macos-vm/cli/imt.sh"
+      - "macos-vm/tests/**"
+      - ".github/workflows/ios-cli-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "macos-vm/cli/imt.sh"
+      - "macos-vm/tests/**"
+      - ".github/workflows/ios-cli-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ios-cli-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # ratchet:actions/checkout@v7
+      - name: Validate shell syntax
+        run: bash -n macos-vm/cli/imt.sh macos-vm/cli/lib.sh macos-vm/tests/ios-cli-smoke.sh
+      - name: Run offline safety smoke tests
+        run: bash macos-vm/tests/ios-cli-smoke.sh
