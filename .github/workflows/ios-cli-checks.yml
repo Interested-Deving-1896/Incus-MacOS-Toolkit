@@ -5,6 +5,7 @@ on:
     paths:
       - "macos-vm/cli/imt.sh"
       - "macos-vm/tests/**"
+      - "docs/ios-platform-integration.md"
       - ".github/workflows/ios-cli-checks.yml"
   push:
     branches: [main]
