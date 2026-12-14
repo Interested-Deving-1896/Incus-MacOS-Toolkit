@@ -28,7 +28,7 @@ References:
 
 The upstream README describes running an iPhone-oriented `xnu-qemu-arm64` environment in Docker, with QEMU AArch64, optional KVM acceleration, SSH access, and GDB kernel debugging. It documents a research workflow and disk-image inputs; it does not establish a supported general-purpose iOS simulator, a current Apple device compatibility matrix, or an Incus-native guest type.
 
-The maintained fork's README currently carries the same project-level usage description. This is not sufficient evidence that the fork has diverged beneficially or is the preferred source. Before pinning it, compare commit ancestry, source diffs, tags/releases, submodules, image build scripts, security fixes, license files, and upstream maintenance activity. Record the chosen immutable commit and provenance.
+A GitHub comparison of `sickcodes/Docker-eyeOS:master` with `Interested-Deving-1896/Docker-eyeOS:master` currently reports `identical` (`ahead_by: 0`, `behind_by: 0`, no changed files), at commit `59cd670db5587fba6dffdd4401e65c81baf3948a`. The fork therefore currently contributes no source delta over upstream and should not be treated as a separately enhanced implementation. Both repositories expose the GPL-3.0 license file. Keep the upstream as the provenance origin; retain the user's fork as a synchronized mirror/maintenance location unless a future reviewed change creates a meaningful delta. Recheck the comparison before updating the pin.
 
 ### Runtime model
 
