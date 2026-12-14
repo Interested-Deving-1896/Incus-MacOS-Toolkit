@@ -3304,7 +3304,7 @@ EOF
 # ── iOS research workload (Incus-native, read-only first) ──────────────────────
 
 cmd_ios() {
-    local subcmd="\${1:-help}"; shift || true
+    local subcmd="${1:-help}"; shift || true
     case "$subcmd" in
         profile)
             [[ $# -eq 0 ]] || die "Usage: imt ios profile"
@@ -3322,7 +3322,7 @@ devices:
   root:
     type: disk
     path: /
-    pool: "\${IMT_STORAGE_POOL}"
+    pool: "${IMT_STORAGE_POOL}"
     size: "32GiB"
 EOF
             ;;
@@ -3337,7 +3337,7 @@ EOF
             echo ""
 
             arch="$(uname -m 2>/dev/null || echo unknown)"
-            info "Host architecture: \${arch}"
+            info "Host architecture: ${arch}"
             case "$arch" in
                 aarch64|arm64|x86_64|amd64) ;;
                 *) warn "Architecture is not in the initial ARM64/x86_64 qualification set";;
@@ -3345,7 +3345,7 @@ EOF
 
             if command -v incus >/dev/null 2>&1; then
                 incus_version="$(incus version 2>&1 | head -n 1)"
-                ok "Incus client available: \${incus_version}"
+                ok "Incus client available: ${incus_version}"
                 if incus info >/dev/null 2>&1; then
                     ok "Incus daemon is reachable (read-only info)"
                 else
@@ -3384,7 +3384,7 @@ EOF
                 warn "Host memory information unavailable"
             fi
 
-            disk_avail="$(df -Pk "\${HOME}" 2>/dev/null | awk 'NR==2 {print $4}')"
+            disk_avail="$(df -Pk "${HOME}" 2>/dev/null | awk 'NR==2 {print $4}')"
             if [[ "$disk_avail" =~ ^[0-9]+$ ]]; then
                 info "Available space on HOME filesystem: $((disk_avail / 1024 / 1024)) GiB"
                 if (( disk_avail < 20 * 1024 * 1024 )); then
@@ -3411,7 +3411,7 @@ The iOS lane is experimental. Docker-eyeOS is source provenance only;
 Docker CLI/daemon/Compose/Dockerfile execution are not used.
 EOF
             ;;
-        *) die "Unknown ios subcommand: \${subcmd}. Run: imt ios help" ;;
+        *) die "Unknown ios subcommand: ${subcmd}. Run: imt ios help" ;;
     esac
 }
 
@@ -3532,8 +3532,9 @@ ZSH_COMPLETION
         fish)
             cat <<'FISH_COMPLETION'
 # imt fish completion
-set -l top_cmds image vm cloud-sync demo winesapos tui dashboard profiles publish setup-rootless update doctor config completion version help
+set -l top_cmds image vm cloud-sync demo winesapos ios tui dashboard profiles publish setup-rootless update doctor config completion version help
 complete -c imt -f -n '__fish_use_subcommand' -a "$top_cmds"
+complete -c imt -f -n '__fish_seen_subcommand_from ios' -a 'profile preflight help'
 complete -c imt -f -n '__fish_seen_subcommand_from vm'      -a 'create start stop status console shell snapshot export import fleet monitor net usb gpu template backup restore assemble delete list upgrade disk help'
 complete -c imt -f -n '__fish_seen_subcommand_from publish'  -a 'create list delete help'
 complete -c imt -f -n '__fish_seen_subcommand_from profiles' -a 'list show install diff apply remove help'
