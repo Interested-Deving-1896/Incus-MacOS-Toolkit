@@ -2,6 +2,7 @@ name: iOS CLI Safety Checks
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
     paths:
       - "macos-vm/cli/imt.sh"
       - "macos-vm/tests/**"
