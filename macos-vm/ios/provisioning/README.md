@@ -70,3 +70,6 @@ Linux/Incus host.
 - Docker CLI, daemon, Compose, Dockerfiles, and nested Docker are not used.
 - Apple proprietary artifacts must be supplied by the operator with lawful access;
   they are never downloaded or stored by this provisioning profile.
+
+
+A `runtime-qualified` record must include passed boot evidence tied to a 40-character commit SHA, an immutable image fingerprint, a dated package snapshot with exact package versions, an observed AArch64 QEMU toolchain version, and pinned XNU/QEMU source revisions.
