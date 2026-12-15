@@ -32,3 +32,5 @@ jobs:
         run: bash macos-vm/tests/ios-cli-smoke.sh
       - name: Run offline provider contract smoke tests
         run: python3 macos-vm/tests/ios-contract-smoke.py
+      - name: Run offline provisioning safety smoke tests
+        run: python3 macos-vm/tests/ios-provisioning-smoke.py
