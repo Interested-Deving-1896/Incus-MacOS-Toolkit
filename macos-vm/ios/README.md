@@ -8,6 +8,8 @@ iOS/XNU workload has booted.
 - `fixtures/incus-qemu-xnu.json` describes the local Incus system-container
   plus QEMU execution model.
 - `fixtures/corellium.json` describes Corellium as a separate remote provider.
+- `provisioning/incus-profile.yaml` is an operator-applied, unprivileged
+  Ubuntu 24.04 toolchain profile; see `provisioning/README.md`.
 
 Capabilities use `supported`, `unsupported`, or `unknown`. Unknown must never
 be promoted to supported merely because configuration exists. Evidence records
