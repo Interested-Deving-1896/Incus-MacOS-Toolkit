@@ -10,6 +10,10 @@ iOS/XNU workload has booted.
 - `fixtures/corellium.json` describes Corellium as a separate remote provider.
 - `provisioning/incus-profile.yaml` is an operator-applied, unprivileged
   Ubuntu 24.04 toolchain profile; see `provisioning/README.md`.
+- `provisioning/qualification-lock.schema.json` defines the machine-readable
+  image/package/toolchain/source/evidence lock.
+- `provisioning/qualification-lock.example.json` remains explicitly
+  unqualified until populated with measured values and revision-bound evidence.
 
 Capabilities use `supported`, `unsupported`, or `unknown`. Unknown must never
 be promoted to supported merely because configuration exists. Evidence records
