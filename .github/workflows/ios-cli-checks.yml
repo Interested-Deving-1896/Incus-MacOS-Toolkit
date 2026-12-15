@@ -6,6 +6,7 @@ on:
     paths:
       - "macos-vm/cli/imt.sh"
       - "macos-vm/tests/**"
+      - "macos-vm/ios/**"
       - "docs/ios-platform-integration.md"
       - ".github/workflows/ios-cli-checks.yml"
   push:
@@ -29,3 +30,5 @@ jobs:
         run: bash -n macos-vm/cli/imt.sh macos-vm/cli/lib.sh macos-vm/tests/ios-cli-smoke.sh
       - name: Run offline safety smoke tests
         run: bash macos-vm/tests/ios-cli-smoke.sh
+      - name: Run offline provider contract smoke tests
+        run: python3 macos-vm/tests/ios-contract-smoke.py
