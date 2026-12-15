@@ -22,8 +22,8 @@
     "credentials_required": true
   },
   "provenance": {
-    "source_origin": "https://github.com/corellium/corellium-api",
-    "source_revision": "archived-public-client-reference",
+    "source_origin": "https://support.corellium.com/sdk/apis/rest",
+    "source_revision": "official-docs-checked-2026-12-14",
     "license": "vendor terms; verify current API",
     "adapter_version": "0.0.0"
   },
