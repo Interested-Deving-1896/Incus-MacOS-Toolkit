@@ -74,6 +74,25 @@ The first executable slice is available through the existing `imt` command dispa
 
 Offline smoke tests use a mocked Incus executable and assert that only `incus version` and `incus info` are called. A versioned provider contract and local Incus/Corellium fixtures now record requested/observed architecture, explicit capability states (`supported`, `unsupported`, `unknown`), requirements, provenance, and revision-bound evidence. The dedicated GitHub Actions workflow validates shell syntax, CLI safety, and the offline contract fixtures. The preflight is a readiness signal, not proof that the QEMU/XNU workload boots or that KVM acceleration works.
 
+
+### Declarative toolchain provisioning
+
+A reference profile is available at `macos-vm/ios/provisioning/incus-profile.yaml`.
+It describes an Ubuntu 24.04 cloud system container with bounded CPU/memory,
+an unprivileged/non-nested security posture, a managed Incus bridge NIC, and
+cloud-init installation of QEMU AArch64 plus common development dependencies.
+The profile is declarative only; the toolkit does not apply it or create an
+instance. Operators must select and record an immutable image fingerprint,
+confirm the storage pool/network, and review the package repository snapshot.
+The package set is not yet version-locked and therefore is not bit-for-bit
+reproducible. See the adjacent provisioning README for prerequisites and
+qualification limits.
+
+The profile intentionally exposes no KVM device, host path, published port,
+SSH credentials, or privileged capability. It assumes software emulation.
+It does not build QEMU or XNU, acquire Apple artifacts, or establish that the
+XNU workload boots. A disposable ARM64 host qualification remains necessary.
+
 ## Provider: Corellium
 
 References:
