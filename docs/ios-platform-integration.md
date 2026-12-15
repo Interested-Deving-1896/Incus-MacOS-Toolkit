@@ -82,9 +82,9 @@ References:
 - Public API client repository: [corellium/corellium-api](https://github.com/corellium/corellium-api)
 - API documentation: [Corellium API documentation](https://corellium.github.io/corellium-api/)
 
-Corellium is a separate remote virtual-device service/provider. Its public JavaScript API client documents service authentication and project/instance operations, including device lifecycle, state, snapshots, console access, and automation interfaces. This is materially different from a local Incus workload.
+Corellium is a separate remote virtual-device service/provider. Its current official [SDK documentation](https://support.corellium.com/sdk/apis/) lists four API options: REST, JavaScript v1, JavaScript v2, and Python. The official [REST API guide](https://support.corellium.com/sdk/apis/rest) documents tenant-specific API documentation endpoints (including `/api/docs`) and API-key authentication. Endpoint shape depends on deployment: On-Premise, Business Cloud, and Solo Cloud have different base URLs. The tenant's own API documentation is therefore authoritative for the actual endpoint and supported operations.
 
-GitHub currently marks `corellium/corellium-api` as archived. Treat it as a useful public reference, not proof that the archived SDK is the currently supported integration surface. Before implementation, identify the currently supported API/client and version with Corellium's current documentation or vendor confirmation.
+GitHub marks the older `corellium/corellium-api` repository as archived. Treat it as a historical public reference, not the integration dependency or sole source of truth. Prefer the current vendor-documented REST API or a currently maintained SDK after verifying its release/version and compatibility against the target tenant. Do not disable TLS verification to accommodate custom certificates; install/trust the appliance certificate through the supported trust path.
 
 ### Adapter boundary
 
