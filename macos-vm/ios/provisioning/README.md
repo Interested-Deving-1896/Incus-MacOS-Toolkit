@@ -1,7 +1,7 @@
 # Incus iOS/XNU toolchain profile
 
-This directory contains a conservative, operator-applied provisioning profile for
-the local iOS/XNU research lane.
+This directory contains a conservative, operator-applied provisioning profile and
+an explicit qualification-lock template for the local iOS/XNU research lane.
 
 ## Scope
 
@@ -35,6 +35,21 @@ Before applying this profile:
 The toolkit intentionally does not apply the profile, select an image, create,
 start, stop, or delete an instance. Those lifecycle actions remain explicit
 operator operations and are not part of ordinary CI.
+
+## Qualification lock
+
+- `qualification-lock.schema.json` defines a machine-readable record for the
+  image fingerprint, apt snapshot, exact package versions, QEMU version and
+  architecture, XNU/QEMU source revisions, and runtime evidence.
+- `qualification-lock.example.json` is deliberately unqualified: unknown
+  values remain null or empty and runtime boot remains `not-run`.
+- A record may claim `runtime-qualified` only with a passed boot result and a
+  40-character evidence revision. The schema does not make an empty template
+  evidence of reproducibility or a successful boot.
+
+Populate a copy only from observed values on a disposable, supported ARM64
+Linux/Incus host. Do not invent a cloud-image fingerprint, package snapshot,
+package versions, source revisions, or runtime result.
 
 ## Reproducibility status
 
