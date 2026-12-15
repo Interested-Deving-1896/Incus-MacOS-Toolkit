@@ -45,6 +45,7 @@ Commands:
   cloud-sync  Sync VM backups to cloud storage via rclone
   demo        Manage a local incus-demo-server instance
   winesapos   Fetch, import, and launch winesapOS gaming VMs
+  ios         Inspect the experimental Incus-native iOS/XNU research lane
   publish         Create, list, and delete Incus images from macOS VMs
   host-exec       Run a host command from inside the macOS VM via nsenter
   tui             Launch interactive terminal UI (requires dialog or whiptail)
@@ -3466,6 +3467,9 @@ _imt_completion() {
     fi
 
     case "$prev" in
+        ios)
+            COMPREPLY=( $(compgen -W "profile preflight help" -- "$cur") )
+            ;;
         vm)
             COMPREPLY=( $(compgen -W "create start stop status console shell snapshot export import fleet monitor net usb gpu template backup restore assemble delete list upgrade disk help" -- "$cur") )
             ;;
@@ -3518,6 +3522,7 @@ _imt() {
             ;;
         args)
             case ${words[2]} in
+                ios) _values 'subcommand' profile preflight help ;;
                 vm) _values 'subcommand' create start stop status console shell snapshot export import fleet monitor net usb gpu template backup restore assemble delete list upgrade disk help ;;
                 publish) _values 'subcommand' create list delete help ;;
                 profiles) _values 'subcommand' list show install diff apply remove help ;;
