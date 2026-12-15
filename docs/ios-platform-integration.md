@@ -72,7 +72,7 @@ The first executable slice is available through the existing `imt` command dispa
 - `imt ios profile` prints an unprivileged Incus profile to standard output. It does not install or apply the profile. The profile has no KVM device, privileged mode, nesting, or host-path mount.
 - `imt ios preflight` performs read-only checks for host architecture, Incus client/daemon reachability, QEMU AArch64 availability, KVM presence/accessibility, host memory, and free space. It does not create, start, stop, delete, or modify an Incus instance and does not download images.
 
-Offline smoke tests use a mocked Incus executable and assert that only `incus version` and `incus info` are called. A dedicated GitHub Actions workflow validates shell syntax and these safety assertions. The preflight is a readiness signal, not proof that the QEMU/XNU workload boots or that KVM acceleration works.
+Offline smoke tests use a mocked Incus executable and assert that only `incus version` and `incus info` are called. A versioned provider contract and local Incus/Corellium fixtures now record requested/observed architecture, explicit capability states (`supported`, `unsupported`, `unknown`), requirements, provenance, and revision-bound evidence. The dedicated GitHub Actions workflow validates shell syntax, CLI safety, and the offline contract fixtures. The preflight is a readiness signal, not proof that the QEMU/XNU workload boots or that KVM acceleration works.
 
 ## Provider: Corellium
 
