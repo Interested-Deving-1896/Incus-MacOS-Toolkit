@@ -38,5 +38,11 @@ gate = qualification["allOf"][0]
 assert gate["if"]["properties"]["status"]["const"] == "runtime-qualified"
 assert gate["then"]["properties"]["runtime_boot"]["const"] == "passed"
 assert gate["then"]["properties"]["evidence_revision"]["pattern"] == "^[a-f0-9]{40}$"
+required_evidence = gate["then"]["properties"]
+assert required_evidence["image"]["properties"]["fingerprint"]["pattern"] == "^[a-f0-9]{64}$"
+assert required_evidence["package_source"]["properties"]["package_versions"]["minProperties"] == 1
+assert required_evidence["toolchain"]["properties"]["qemu_binary_architecture"]["const"] == "aarch64"
+assert required_evidence["source"]["properties"]["xnu_revision"]["pattern"] == "^[a-f0-9]{40}$"
+assert required_evidence["source"]["properties"]["qemu_revision"]["pattern"] == "^[a-f0-9]{40}$"
 
 print("iOS qualification lock smoke tests passed (unqualified template remains fail-closed).")
