@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "platform": "ios",
+  "provider": "incus-qemu-xnu",
+  "execution_model": "incus-system-container-qemu",
+  "architecture": {
+    "requested": "aarch64",
+    "observed": "unknown"
+  },
+  "capabilities": {
+    "boot": "unknown",
+    "console": "unknown",
+    "ssh": "unknown",
+    "gdb": "unknown",
+    "snapshots": "unknown",
+    "app_automation": "unknown",
+    "device_sensors": "unknown"
+  },
+  "requirements": {
+    "host_features": ["linux", "incus", "qemu-system-aarch64"],
+    "operator_artifacts": ["operator-supplied and legally held iOS research images"],
+    "credentials_required": false
+  },
+  "provenance": {
+    "source_origin": "https://github.com/sickcodes/Docker-eyeOS",
+    "source_revision": "59cd670db5587fba6dffdd4401e65c81baf3948a",
+    "license": "GPL-3.0",
+    "adapter_version": "0.0.0"
+  },
+  "evidence": [
+    {
+      "kind": "unit-test",
+      "status": "passed",
+      "target_revision": "4d44db3ef4e113512835e7e432cc15339ff4e61d",
+      "notes": "Offline CLI safety smoke tests only; no QEMU/XNU runtime boot qualification."
+    }
+  ]
+}
