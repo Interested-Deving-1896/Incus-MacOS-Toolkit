@@ -44,8 +44,10 @@ operator operations and are not part of ordinary CI.
 - `qualification-lock.example.json` is deliberately unqualified: unknown
   values remain null or empty and runtime boot remains `not-run`.
 - A record may claim `runtime-qualified` only with a passed boot result and a
-  40-character evidence revision. The schema does not make an empty template
-  evidence of reproducibility or a successful boot.
+  40-character evidence revision, plus an immutable 64-character image
+  fingerprint, dated package snapshot and exact package versions, an observed
+  AArch64 QEMU version, and pinned XNU/QEMU repositories and 40-character
+  revisions. The schema does not treat an empty template as qualification.
 
 Populate a copy only from observed values on a disposable, supported ARM64
 Linux/Incus host. Do not invent a cloud-image fingerprint, package snapshot,
@@ -70,6 +72,3 @@ Linux/Incus host.
 - Docker CLI, daemon, Compose, Dockerfiles, and nested Docker are not used.
 - Apple proprietary artifacts must be supplied by the operator with lawful access;
   they are never downloaded or stored by this provisioning profile.
-
-
-A `runtime-qualified` record must include passed boot evidence tied to a 40-character commit SHA, an immutable image fingerprint, a dated package snapshot with exact package versions, an observed AArch64 QEMU toolchain version, and pinned XNU/QEMU source revisions.
