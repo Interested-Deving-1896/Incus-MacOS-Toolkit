@@ -34,3 +34,5 @@ jobs:
         run: python3 macos-vm/tests/ios-contract-smoke.py
       - name: Run offline provisioning safety smoke tests
         run: python3 macos-vm/tests/ios-provisioning-smoke.py
+      - name: Run offline qualification lock smoke tests
+        run: python3 macos-vm/tests/ios-qualification-lock-smoke.py
