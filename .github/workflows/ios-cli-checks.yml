@@ -1,0 +1,46 @@
+name: iOS CLI Safety Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+    paths:
+      - "macos-vm/cli/imt.sh"
+      - "macos-vm/tests/**"
+      - "macos-vm/ios/**"
+      - "macos-vm/puredarwin/**"
+      - "docs/ios-platform-integration.md"
+      - "docs/puredarwin-platform-integration.md"
+      - ".github/workflows/ios-cli-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "macos-vm/cli/imt.sh"
+      - "macos-vm/tests/**"
+      - "macos-vm/ios/**"
+      - "macos-vm/puredarwin/**"
+      - "docs/ios-platform-integration.md"
+      - "docs/puredarwin-platform-integration.md"
+      - ".github/workflows/ios-cli-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ios-cli-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # ratchet:actions/checkout@v7
+      - name: Validate shell syntax
+        run: bash -n macos-vm/cli/imt.sh macos-vm/cli/lib.sh macos-vm/tests/ios-cli-smoke.sh
+      - name: Run offline safety smoke tests
+        run: bash macos-vm/tests/ios-cli-smoke.sh
+      - name: Run offline provider contract smoke tests
+        run: python3 macos-vm/tests/ios-contract-smoke.py
+      - name: Run offline provisioning safety smoke tests
+        run: python3 macos-vm/tests/ios-provisioning-smoke.py
+      - name: Run offline qualification lock smoke tests
+        run: python3 macos-vm/tests/ios-qualification-lock-smoke.py
+      - name: Run PureDarwin metadata contract smoke tests
+        run: python3 macos-vm/tests/puredarwin-contract-smoke.py

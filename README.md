@@ -27,6 +27,8 @@ The project consists of four main components, each addressing specific functiona
 4. **btrfs-dwarfs/**: Combines BTRFS and DwarFS into a hybrid filesystem framework, including a kernel module and userspace tools.
 5. **xnulinux/**: Optional, independently maintained ARM64 Linux-hosted XNU/macOS runtime, linked as a Git submodule. It complements rather than replaces the Incus/QEMU VM backend.
 
+The toolkit also documents PureDarwin as a separate Darwin-derived OS lane with upstream Nix/QEMU, hardware, and pdlinux execution models. It is not conflated with Apple's macOS, RavynOS, iOS, or xnulinux; see [docs/puredarwin-platform-integration.md](docs/puredarwin-platform-integration.md).
+
 The components interact through shared build targets and dependencies defined in the `Makefile`. The `xnulinux/` submodule retains its own build, kernel, hardware, and licensing requirements; see [docs/xnulinux-integration.md](docs/xnulinux-integration.md). The `Makefile` provides common targets for building, testing, formatting, and installing the components. It also includes per-component targets for granular control. The `PREFIX` variable specifies the installation path, while `KDIR` points to the kernel build tree for the BTRFS+DwarFS module.
 
 Directory structure:
@@ -37,7 +39,7 @@ Directory structure:
 ├── btrfs-dwarfs/        # Hybrid filesystem framework
 ├── compat/              # Compatibility tools
 ├── linuxfs/             # Linux filesystem access CLI
-├── macos-vm/            # macOS virtualization tools
+├── macos-vm/            # macOS virtualization tools and platform contracts (iOS, PureDarwin)
 ├── xnulinux/            # Optional XNU-on-Linux subsystem (Git submodule)
 ├── Makefile             # Build and installation rules
 ├── README.md            # Project documentation

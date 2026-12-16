@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Incus-MacOS-Toolkit/blob/main/macos-vm/ios/provider-contract.schema.json",
+  "title": "IMT iOS provider capability and evidence contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "platform", "provider", "execution_model", "architecture", "capabilities", "requirements", "provenance", "evidence"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "platform": { "const": "ios" },
+    "provider": { "enum": ["incus-qemu-xnu", "corellium"] },
+    "execution_model": { "enum": ["incus-system-container-qemu", "remote-virtual-device"] },
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested", "observed"],
+      "properties": {
+        "requested": { "enum": ["aarch64", "x86_64", "unknown"] },
+        "observed": { "enum": ["aarch64", "x86_64", "unknown"] }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boot", "console", "ssh", "gdb", "snapshots", "app_automation", "device_sensors"],
+      "properties": {
+        "boot": { "$ref": "#/$defs/capability" },
+        "console": { "$ref": "#/$defs/capability" },
+        "ssh": { "$ref": "#/$defs/capability" },
+        "gdb": { "$ref": "#/$defs/capability" },
+        "snapshots": { "$ref": "#/$defs/capability" },
+        "app_automation": { "$ref": "#/$defs/capability" },
+        "device_sensors": { "$ref": "#/$defs/capability" }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host_features", "operator_artifacts", "credentials_required"],
+      "properties": {
+        "host_features": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "operator_artifacts": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "credentials_required": { "type": "boolean" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_origin", "source_revision", "license", "adapter_version"],
+      "properties": {
+        "source_origin": { "type": "string", "minLength": 1 },
+        "source_revision": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "status", "target_revision", "notes"],
+        "properties": {
+          "kind": { "enum": ["preflight", "unit-test", "runtime-boot", "provider-check"] },
+          "status": { "enum": ["not-run", "passed", "failed"] },
+          "target_revision": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "capability": { "enum": ["supported", "unsupported", "unknown"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "provider": { "const": "incus-qemu-xnu" } } },
+      "then": { "properties": { "execution_model": { "const": "incus-system-container-qemu" } } }
+    },
+    {
+      "if": { "properties": { "provider": { "const": "corellium" } } },
+      "then": { "properties": { "execution_model": { "const": "remote-virtual-device" } } }
+    }
+  ]
+}
