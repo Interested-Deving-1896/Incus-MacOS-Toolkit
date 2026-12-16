@@ -13,7 +13,8 @@ The intended local execution direction is **Incus-native**. The upstream project
 | macOS | Incus-managed QEMU VM in `macos-vm/` | Existing default VM path; preserve unchanged. |
 | macOS / XNU | Optional ARM64 Linux-hosted XNU subsystem in `xnulinux/` | Experimental, separately licensed, host-native; not a generic Incus guest. |
 | RavynOS | Independent RavynOS / FreeBSD-derived platform lane | Keep separate; share only provider-neutral contracts and evidence formats where appropriate. |
-| iOS | Incus-managed local QEMU/XNU research workload; Corellium remote virtual-device provider | New lane; qualification and provider adapters are not production-ready. |
+| PureDarwin | Independent Darwin-derived OS; upstream QEMU/XNU, bare-metal, and pdlinux-on-Linux execution models | New documented lane; see [PureDarwin integration](puredarwin-platform-integration.md). Toolkit build/runtime qualification is not yet performed. |
+| iOS | Incus-managed local QEMU/XNU research workload | New lane; qualification and provider adapters are not production-ready. |
 
 An operating-system target is not the same thing as a virtualization provider. Model platform identity, execution provider, and orchestration separately. Incus is the local lifecycle/orchestration layer where the workload is compatible; Corellium remains an independent remote iOS virtual-device provider. PureDarwin is a platform, while Corellium is not.
 
@@ -154,7 +155,8 @@ Do not add a parallel platform registry if a canonical toolkit registry is intro
 |---|---|
 | Existing macOS Incus/QEMU | Documented and retained; this proposal does not alter it. |
 | xnulinux | Existing optional ARM64 host-native integration; unchanged. |
-| RavynOS | Kept as a distinct lane; further integration requires its own source and runtime audit. |\n| PureDarwin | Separate platform contract and upstream release research documented in [docs/puredarwin-platform-integration.md](puredarwin-platform-integration.md); no toolkit runtime qualification yet. |
+| RavynOS | Kept as a distinct lane; further integration requires its own source and runtime audit. |
+| PureDarwin | Separate platform contract and upstream release research documented in [docs/puredarwin-platform-integration.md](puredarwin-platform-integration.md); no toolkit runtime qualification yet. |\n| PureDarwin | Separate platform contract and upstream release research documented in [docs/puredarwin-platform-integration.md](puredarwin-platform-integration.md); no toolkit runtime qualification yet. |
 | Docker-eyeOS source | QEMU AArch64 and XNU research workflow documented; Docker-specific packaging is excluded from the target architecture. |
 | Interested-Deving Docker-eyeOS fork | Identical to upstream at compared `master` refs; no source delta at the recorded comparison. |
 | Incus OCI support | Incus can consume OCI application images; image construction is separate. This does not establish QEMU/KVM workload compatibility. |
