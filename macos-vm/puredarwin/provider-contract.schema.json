@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Incus-MacOS-Toolkit/blob/main/macos-vm/puredarwin/provider-contract.schema.json",
+  "title": "IMT PureDarwin platform and runtime evidence contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "platform", "release", "source", "runtime", "capabilities", "requirements", "licensing", "evidence"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "platform": { "const": "puredarwin" },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "darwin_version", "xnu_source", "architecture"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "darwin_version": { "type": "string", "minLength": 1 },
+        "xnu_source": { "type": "string", "minLength": 1 },
+        "architecture": { "enum": ["x86_64", "aarch64", "unknown"] }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "revision", "build_system"],
+      "properties": {
+        "repository": { "type": "string", "format": "uri" },
+        "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "build_system": { "const": "nix" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "orchestrator"],
+      "properties": {
+        "model": { "enum": ["qemu-xnu-vm", "bare-metal-xnu", "pdlinux-linux-kernel"] },
+        "orchestrator": { "enum": ["upstream-runner", "incus-proposed", "operator-managed", "host-native"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "model": { "const": "qemu-xnu-vm" } } },
+          "then": { "properties": { "orchestrator": { "enum": ["upstream-runner", "incus-proposed"] } } }
+        },
+        {
+          "if": { "properties": { "model": { "const": "bare-metal-xnu" } } },
+          "then": { "properties": { "orchestrator": { "const": "operator-managed" } } }
+        },
+        {
+          "if": { "properties": { "model": { "const": "pdlinux-linux-kernel" } } },
+          "then": { "properties": { "orchestrator": { "const": "host-native" } } }
+        }
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boot", "desktop", "network", "graphics", "audio", "snapshots", "incus_vm", "pdlinux"],
+      "properties": {
+        "boot": { "$ref": "#/$defs/capability" },
+        "desktop": { "$ref": "#/$defs/capability" },
+        "network": { "$ref": "#/$defs/capability" },
+        "graphics": { "$ref": "#/$defs/capability" },
+        "audio": { "$ref": "#/$defs/capability" },
+        "snapshots": { "$ref": "#/$defs/capability" },
+        "incus_vm": { "$ref": "#/$defs/capability" },
+        "pdlinux": { "$ref": "#/$defs/capability" }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host_os", "host_architecture", "qemu", "nix", "operator_image", "kvm"],
+      "properties": {
+        "host_os": { "type": "string" },
+        "host_architecture": { "enum": ["x86_64", "aarch64", "unknown"] },
+        "qemu": { "type": "string" },
+        "nix": { "type": "string" },
+        "operator_image": { "type": "boolean" },
+        "kvm": { "enum": ["required", "optional", "not-applicable", "unknown"] }
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "audit_status", "notices_required"],
+      "properties": {
+        "model": { "const": "mixed-component-licenses" },
+        "audit_status": { "enum": ["not-started", "in-progress", "reviewed"] },
+        "notices_required": { "type": "boolean" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "status", "target_revision", "notes"],
+        "properties": {
+          "kind": { "enum": ["metadata-review", "schema-test", "build", "runtime-boot", "incus-qualification", "hardware-qualification", "license-audit"] },
+          "status": { "enum": ["not-run", "passed", "failed"] },
+          "target_revision": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "capability": { "enum": ["supported", "unsupported", "unknown"] }
+  }
+}
