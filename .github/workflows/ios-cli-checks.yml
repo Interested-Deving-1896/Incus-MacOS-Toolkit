@@ -6,14 +6,20 @@ on:
     paths:
       - "macos-vm/cli/imt.sh"
       - "macos-vm/tests/**"
-      - "macos-vm/ios/**"\n      - "macos-vm/puredarwin/**"\n      - "docs/puredarwin-platform-integration.md"
+      - "macos-vm/ios/**"
+      - "macos-vm/puredarwin/**"
       - "docs/ios-platform-integration.md"
+      - "docs/puredarwin-platform-integration.md"
       - ".github/workflows/ios-cli-checks.yml"
   push:
     branches: [main]
     paths:
       - "macos-vm/cli/imt.sh"
       - "macos-vm/tests/**"
+      - "macos-vm/ios/**"
+      - "macos-vm/puredarwin/**"
+      - "docs/ios-platform-integration.md"
+      - "docs/puredarwin-platform-integration.md"
       - ".github/workflows/ios-cli-checks.yml"
 
 permissions:
@@ -36,3 +42,5 @@ jobs:
         run: python3 macos-vm/tests/ios-provisioning-smoke.py
       - name: Run offline qualification lock smoke tests
         run: python3 macos-vm/tests/ios-qualification-lock-smoke.py
+      - name: Run PureDarwin metadata contract smoke tests
+        run: python3 macos-vm/tests/puredarwin-contract-smoke.py
