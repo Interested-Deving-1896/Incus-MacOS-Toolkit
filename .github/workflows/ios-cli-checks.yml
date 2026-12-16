@@ -6,7 +6,7 @@ on:
     paths:
       - "macos-vm/cli/imt.sh"
       - "macos-vm/tests/**"
-      - "macos-vm/ios/**"
+      - "macos-vm/ios/**"\n      - "macos-vm/puredarwin/**"\n      - "docs/puredarwin-platform-integration.md"
       - "docs/ios-platform-integration.md"
       - ".github/workflows/ios-cli-checks.yml"
   push:
