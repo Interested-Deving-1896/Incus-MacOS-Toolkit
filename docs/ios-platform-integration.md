@@ -15,7 +15,7 @@ The intended local execution direction is **Incus-native**. The upstream project
 | RavynOS | Independent RavynOS / FreeBSD-derived platform lane | Keep separate; share only provider-neutral contracts and evidence formats where appropriate. |
 | iOS | Incus-managed local QEMU/XNU research workload; Corellium remote virtual-device provider | New lane; qualification and provider adapters are not production-ready. |
 
-An operating-system target is not the same thing as a virtualization provider. Model platform identity, execution provider, and orchestration separately. Incus is the local lifecycle/orchestration layer where the workload is compatible; Corellium remains an independent remote provider.
+An operating-system target is not the same thing as a virtualization provider. Model platform identity, execution provider, and orchestration separately. Incus is the local lifecycle/orchestration layer where the workload is compatible; Corellium remains an independent remote iOS virtual-device provider. PureDarwin is a platform, while Corellium is not.
 
 ## Source provenance: Docker-eyeOS
 
@@ -117,7 +117,7 @@ Development must use offline fixtures and fake-provider tests. No live tenant ca
 
 Keep the initial contract declarative and capability-based. A future provider descriptor should include:
 
-- `platform`: `ios`, `macos`, or a separately named platform such as `ravynos`.
+- `platform`: `ios`, `macos`, `ravynos`, `puredarwin`, or another separately qualified OS identity.
 - `provider`: stable identifier such as `incus-qemu-xnu` or `corellium`; retain source provenance separately as `sickcodes/Docker-eyeOS`.
 - `execution_model`: Incus system container running QEMU, optional Incus-managed OCI application container, remote virtual device, Incus VM, or host-native kernel runtime.
 - `architecture`: requested and observed CPU architecture.
@@ -144,7 +144,7 @@ Do not add a parallel platform registry if a canonical toolkit registry is intro
 - No automatic privileged container launch, KVM passthrough, Corellium tenant access, device creation/deletion, or image download.
 - No Docker daemon, Docker CLI, Docker Compose, Dockerfile execution, or nested Docker runtime in the target architecture.
 - No credentials, proprietary images, or tenant identifiers in source control.
-- No change to the existing macOS Incus/QEMU or xnulinux paths.
+- No change to the existing macOS Incus/QEMU, xnulinux, or separate PureDarwin implementation paths.
 - No merging of RavynOS into XNU or iOS implementation details.
 - No CI job that boots iOS, accesses `/dev/kvm`, launches privileged containers, or contacts a Corellium tenant.
 
@@ -154,7 +154,7 @@ Do not add a parallel platform registry if a canonical toolkit registry is intro
 |---|---|
 | Existing macOS Incus/QEMU | Documented and retained; this proposal does not alter it. |
 | xnulinux | Existing optional ARM64 host-native integration; unchanged. |
-| RavynOS | Kept as a distinct lane; further integration requires its own source and runtime audit. |
+| RavynOS | Kept as a distinct lane; further integration requires its own source and runtime audit. |\n| PureDarwin | Separate platform contract and upstream release research documented in [docs/puredarwin-platform-integration.md](puredarwin-platform-integration.md); no toolkit runtime qualification yet. |
 | Docker-eyeOS source | QEMU AArch64 and XNU research workflow documented; Docker-specific packaging is excluded from the target architecture. |
 | Interested-Deving Docker-eyeOS fork | Identical to upstream at compared `master` refs; no source delta at the recorded comparison. |
 | Incus OCI support | Incus can consume OCI application images; image construction is separate. This does not establish QEMU/KVM workload compatibility. |
