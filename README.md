@@ -39,7 +39,7 @@ Directory structure:
 ├── btrfs-dwarfs/        # Hybrid filesystem framework
 ├── compat/              # Compatibility tools
 ├── linuxfs/             # Linux filesystem access CLI
-├── macos-vm/            # macOS virtualization tools and platform contracts (iOS, PureDarwin) and platform contracts (iOS, PureDarwin)
+├── macos-vm/            # macOS virtualization tools and platform contracts (iOS, PureDarwin)
 ├── xnulinux/            # Optional XNU-on-Linux subsystem (Git submodule)
 ├── Makefile             # Build and installation rules
 ├── README.md            # Project documentation
