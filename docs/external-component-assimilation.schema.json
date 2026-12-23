@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "External component assimilation record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repository",
+    "role",
+    "disposition",
+    "status",
+    "owner",
+    "runtime_enabled"
+  ],
+  "properties": {
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "disposition": {
+      "enum": [
+        "reference-only",
+        "candidate",
+        "quarantined",
+        "excluded"
+      ]
+    },
+    "status": {
+      "enum": [
+        "not-evaluated",
+        "reference-only",
+        "candidate",
+        "qualified",
+        "rejected"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_enabled": {
+      "const": false
+    },
+    "pinned_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^([0-9a-f]{40})?$"
+    },
+    "license_review": {
+      "enum": [
+        "not-started",
+        "in-progress",
+        "complete",
+        "not-applicable"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
