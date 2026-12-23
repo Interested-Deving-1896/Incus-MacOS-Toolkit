@@ -32,6 +32,19 @@ The toolkit may offer one user-facing orchestration layer that coordinates both 
 
 The adapter boundary is orchestration, not virtualization nesting. A future Incus-native libkrun driver would require a separately designed and reviewed Incus extension or upstream driver; this repository must not pretend a wrapper around the Incus CLI creates such a driver.
 
+## Existing LinuxFS behavior that must not be carried over unchanged
+
+The current LinuxFS QEMU implementation has a materially broader host-resource contract than the proposed first libkrun prototype:
+
+- `vm.Config.DevicePath` accepts a host block device or image path, and the current QEMU launch attaches it as a guest virtio block device.
+- `vm.Config.ReadOnly` is a plain boolean whose zero value is writable; callers must not assume the current default is read-only.
+- The QEMU user-network backend forwards a host SSH port (default `10022`) and accepts additional host-forward rules for share services.
+- The VM lifecycle uses SSH/cloud-init readiness and host-side share workflows; these assumptions are coupled to the current QEMU implementation.
+
+These features are not safe defaults for a first libkrun adapter. Do not simply translate the existing QEMU arguments or reuse the current configuration struct as a libkrun policy. Before implementation, define a backend-neutral, validated capability/configuration model that makes device access, write permission, filesystem shares, host forwarding and network exposure explicit. Defaults for a new libkrun backend must deny host block-device access, deny writable host-device access, expose no host paths or sockets, and create no inbound listener. Initial tests should use generated disposable image fixtures, not operator disks or physical devices.
+
+The existing QEMU path must retain its current behavior until separately reviewed changes and regression tests are ready; this note does not authorize changing its defaults or host-device behavior.
+
 ## Recommended implementation stages
 
 ### Stage 0 — architecture and provenance (this document)
