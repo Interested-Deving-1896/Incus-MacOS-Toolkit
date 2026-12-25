@@ -11,9 +11,15 @@ the library. It is a separate execution engine; it is not an Incus VM driver.
 The existing `vm.Provider` interface selects guest distributions and their
 images/cloud-init configuration. It does not abstract QEMU or other VMMs.
 
-The current LinuxFS QEMU implementation remains the default. A future libkrun
-backend should be introduced behind a separate hypervisor interface, with
-QEMU behavior preserved and explicit backend selection.
+A backend-neutral contract scaffold now exists in `vm/backend.go`, separate
+from the distro `Provider`. It defines backend identity, capability probing,
+guest lifecycle methods, and a deny-by-default launch configuration validator.
+Unit tests cover unavailable backends, required resources, read-only boot
+images, and denied network/share/device/port-forward capabilities.
+
+This is contract groundwork only: the interface is not wired into the current
+QEMU lifecycle, there is no concrete libkrun backend, and no backend selection
+or runtime behavior has changed. QEMU remains the only supported hypervisor.
 
 ## Upstream platform and API notes
 
@@ -56,7 +62,7 @@ container without a separate threat model and host qualification.
 ## Adding libkrun support
 
 A future implementation should:
-1. Add a hypervisor backend interface distinct from the distro `Provider`.
+1. Wire the new backend contract to a separately characterized QEMU adapter.
 2. Preserve QEMU as the default and explicit fallback.
 3. Add a pinned, opt-in libkrun adapter using the official C or Rust API.
 4. Test lifecycle, cleanup, storage immutability, device/path denial,
@@ -65,4 +71,4 @@ A future implementation should:
    build evidence and runtime qualification.
 
 No libkrun dependency, binary, system service or host configuration is
-installed by this documentation change.
+installed by this change.
