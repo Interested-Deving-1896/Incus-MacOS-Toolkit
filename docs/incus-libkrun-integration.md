@@ -9,7 +9,7 @@ The toolkit may offer one user-facing orchestration layer that coordinates both 
 ## What the current repositories provide
 
 - `macos-vm/`: macOS VMs are created and managed through Incus; the profile contains QEMU-specific configuration, firmware and device assumptions.
-- `linuxfs/vm/`: a QEMU-backed Linux microVM used by the Linux filesystem CLI. Its current `vm.Provider` interface describes guest distributions/images, not hypervisor implementations. It is not yet a backend-neutral VMM interface.
+- `linuxfs/vm/`: a QEMU-backed Linux microVM used by the Linux filesystem CLI. Its existing `vm.Provider` selects guest distributions and images. A separate contract scaffold now exists in `vm/backend.go`, but it is not wired to the QEMU lifecycle and does not add a selectable backend.
 - `libkrun/libkrun`: an embedded VMM with C and Rust APIs. Current upstream documentation describes Linux/KVM on x86_64 and aarch64, Apple Hypervisor.framework on Apple Silicon, and Windows/WHPX as in development. The 2.0 API/ABI is not compatible with 1.x. The bundled guest kernel path requires libkrunfw ABI 6.
 - `crun`: upstream documents an OCI runtime path that can run OCI workloads in libkrun microVMs. This is a possible separate integration route, not evidence of native Incus support.
 
@@ -62,6 +62,8 @@ Refactor only after tests characterize the current QEMU behavior. Introduce a hy
 - validated VM configuration (vCPU, memory, boot source, block devices, shares and network policy);
 - start, readiness, stop, exit status, logs and cleanup;
 - backend identity and machine-readable capability/evidence reporting.
+
+**Progress:** a contract-only scaffold is now present in `linuxfs/vm/backend.go`, with non-privileged validation tests for required resources, read-only boot images, capability-gated host resources, and deny-by-default network/forwarding. It is not yet connected to the QEMU implementation, does not select or launch any backend, and does not replace the existing privileged QEMU integration lane. Full QEMU characterization and adapter wiring remain outstanding.
 
 Keep QEMU as the default and fallback. Add libkrun behind an explicit opt-in feature/build tag or separately packaged adapter. Never make a missing or unsupported libkrun installation silently fall back to a different isolation model.
 
