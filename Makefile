@@ -153,14 +153,18 @@ btrfs-devel-sync:
 
 # ── xnulinux integration ─────────────────────────────────────────────────────
 
-# Verify the optional upstream checkout and its documented entry points. This
-# does not build or load kernel modules; that requires a supported arm64 host.
+# Verify the optional upstream checkout, build/boot entry points, and the
+# non-privileged BDFS capability-profile integration. This never loads modules.
 xnulinux-check:
 	@test -f xnulinux/README.md || { echo "xnulinux submodule missing; run: git submodule update --init --recursive xnulinux"; exit 1; }
 	@test -x xnulinux/scripts/vm-xnu-build.sh
 	@test -x xnulinux/scripts/vm-xnu-rebuild.sh
 	@test -x xnulinux/scripts/xnulinux-boot.sh
-	@echo "xnulinux checkout and build/boot entry points are present. See docs/xnulinux-integration.md."
+	@test -f xnulinux/scripts/xnulinux-host-profile.py
+	@test -f xnulinux/scripts/xnulinux/consume-bdfs-profile.py
+	@test -f xnulinux/docs/architecture-portability.md
+	@test -f xnulinux/docs/host-inventory-preflight.md
+	@echo "xnulinux checkout, runtime entry points, and BDFS capability-profile consumer are present. See docs/xnulinux-integration.md."
 
 # ── macos-vm helpers ─────────────────────────────────────────────────────────
 
