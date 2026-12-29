@@ -378,6 +378,7 @@ jobs:
         if: steps.test-inventory.outputs.available == 'true'
         run: python3 -m pytest tests/ -v --tb=short
 
+      # The README fleet inventory script is owned by the canonical FSA control plane.
       - name: Build read-only README fleet inventory
         if: needs.fsa-check.outputs.run_fsa_validators == 'true'
         run: |
