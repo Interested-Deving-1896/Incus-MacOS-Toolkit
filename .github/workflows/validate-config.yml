@@ -341,6 +341,7 @@ jobs:
 
   pytest:
     name: Validator unit tests
+    needs: fsa-check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -378,6 +379,7 @@ jobs:
         run: python3 -m pytest tests/ -v --tb=short
 
       - name: Build read-only README fleet inventory
+        if: needs.fsa-check.outputs.run_fsa_validators == 'true'
         run: |
           python3 scripts/readme-fleet-inventory.py \
             --output-json "$RUNNER_TEMP/readme-fleet-inventory.json" \
@@ -386,6 +388,7 @@ jobs:
           test -s "$RUNNER_TEMP/readme-fleet-inventory.md"
 
       - name: Upload README fleet inventory
+        if: needs.fsa-check.outputs.run_fsa_validators == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # ratchet:actions/upload-artifact@v7
         with:
           name: readme-fleet-inventory
