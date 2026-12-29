@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "platform": "ios",
+  "provider": "corellium",
+  "execution_model": "remote-virtual-device",
+  "architecture": {
+    "requested": "aarch64",
+    "observed": "unknown"
+  },
+  "capabilities": {
+    "boot": "unknown",
+    "console": "unknown",
+    "ssh": "unknown",
+    "gdb": "unknown",
+    "snapshots": "unknown",
+    "app_automation": "unknown",
+    "device_sensors": "unknown"
+  },
+  "requirements": {
+    "host_features": [],
+    "operator_artifacts": [],
+    "credentials_required": true
+  },
+  "provenance": {
+    "source_origin": "https://support.corellium.com/sdk/apis/rest",
+    "source_revision": "official-docs-checked-2026-12-14",
+    "license": "vendor terms; verify current API",
+    "adapter_version": "0.0.0"
+  },
+  "evidence": [
+    {
+      "kind": "provider-check",
+      "status": "not-run",
+      "target_revision": "not-applicable",
+      "notes": "No live tenant calls or current vendor API compatibility verification performed."
+    }
+  ]
+}

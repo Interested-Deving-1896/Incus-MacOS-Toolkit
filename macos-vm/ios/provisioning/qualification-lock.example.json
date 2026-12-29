@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "platform": "ios",
+  "provider": "incus-qemu-xnu",
+  "target": {
+    "distribution": "ubuntu",
+    "release": "24.04",
+    "architecture": "unknown"
+  },
+  "image": {
+    "fingerprint": null,
+    "source": "operator-selected Incus Ubuntu 24.04 cloud image"
+  },
+  "package_source": {
+    "snapshot_uri": null,
+    "snapshot_date": null,
+    "package_versions": {}
+  },
+  "toolchain": {
+    "qemu_system_arm_version": null,
+    "qemu_binary_architecture": "unknown"
+  },
+  "source": {
+    "xnu_repository": null,
+    "xnu_revision": null,
+    "qemu_repository": null,
+    "qemu_revision": null
+  },
+  "qualification": {
+    "status": "not-qualified",
+    "runtime_boot": "not-run",
+    "evidence_revision": null,
+    "notes": "Template only. Populate from an operator-controlled, disposable ARM64 Incus host; do not infer versions or runtime support from package declarations."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "platform": "puredarwin",
+  "release": {
+    "name": "2026.12",
+    "darwin_version": "25.5.0",
+    "xnu_source": "XNU 12377",
+    "architecture": "x86_64"
+  },
+  "source": {
+    "repository": "https://github.com/PureDarwin/PureDarwin",
+    "revision": "24f00589e84cc911d6961633c03e34043744c4e5",
+    "build_system": "nix"
+  },
+  "runtime": {
+    "model": "qemu-xnu-vm",
+    "orchestrator": "upstream-runner"
+  },
+  "capabilities": {
+    "boot": "unknown",
+    "desktop": "unknown",
+    "network": "unknown",
+    "graphics": "unknown",
+    "audio": "unknown",
+    "snapshots": "unknown",
+    "incus_vm": "unknown",
+    "pdlinux": "unknown"
+  },
+  "requirements": {
+    "host_os": "Linux build/VM host for documented upstream workflow",
+    "host_architecture": "x86_64",
+    "qemu": "Upstream Nix flake runner; exact installed QEMU version not yet measured",
+    "nix": "Nix flake support; exact version not yet measured",
+    "operator_image": true,
+    "kvm": "optional"
+  },
+  "licensing": {
+    "model": "mixed-component-licenses",
+    "audit_status": "not-started",
+    "notices_required": true
+  },
+  "evidence": [
+    {
+      "kind": "metadata-review",
+      "status": "passed",
+      "target_revision": "24f00589e84cc911d6961633c03e34043744c4e5",
+      "notes": "Upstream release metadata and published target matrix reviewed; no toolkit build or runtime test."
+    },
+    {
+      "kind": "schema-test",
+      "status": "not-run",
+      "target_revision": "",
+      "notes": "Offline contract smoke test is added by this toolkit change; it does not validate runtime boot."
+    }
+  ]
+}

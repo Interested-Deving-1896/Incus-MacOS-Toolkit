@@ -45,6 +45,7 @@ Commands:
   cloud-sync  Sync VM backups to cloud storage via rclone
   demo        Manage a local incus-demo-server instance
   winesapos   Fetch, import, and launch winesapOS gaming VMs
+  ios         Inspect the experimental Incus-native iOS/XNU research lane
   publish         Create, list, and delete Incus images from macOS VMs
   host-exec       Run a host command from inside the macOS VM via nsenter
   tui             Launch interactive terminal UI (requires dialog or whiptail)
@@ -3300,6 +3301,121 @@ EOF
     esac
 }
 
+
+# ── iOS research workload (Incus-native, read-only first) ──────────────────────
+
+cmd_ios() {
+    local subcmd="${1:-help}"; shift || true
+    case "$subcmd" in
+        profile)
+            [[ $# -eq 0 ]] || die "Usage: imt ios profile"
+            # Safe baseline only: no KVM device, privileged mode, nesting, or
+            # host-path mounts. Apply this profile only through a later,
+            # explicit operator-controlled lifecycle command.
+            cat <<EOF
+config:
+  security.privileged: "false"
+  security.nesting: "false"
+  limits.cpu: "4"
+  limits.memory: "8GiB"
+description: "Unprivileged baseline for the IMT iOS/XNU QEMU research toolchain"
+devices:
+  root:
+    type: disk
+    path: /
+    pool: "${IMT_STORAGE_POOL}"
+    size: "32GiB"
+EOF
+            ;;
+        preflight)
+            [[ $# -eq 0 ]] || die "Usage: imt ios preflight"
+            local failed=0 arch mem_kib avail_kib disk_avail incus_version
+            bold "imt ios preflight — read-only checks"
+            echo "Execution model: Incus system container hosting QEMU/XNU tools"
+            echo "Docker runtime: excluded"
+            echo "Instance lifecycle: not invoked"
+            echo "KVM device exposure: disabled"
+            echo ""
+
+            arch="$(uname -m 2>/dev/null || echo unknown)"
+            info "Host architecture: ${arch}"
+            case "$arch" in
+                aarch64|arm64|x86_64|amd64) ;;
+                *) warn "Architecture is not in the initial ARM64/x86_64 qualification set";;
+            esac
+
+            if command -v incus >/dev/null 2>&1; then
+                incus_version="$(incus version 2>&1 | head -n 1)"
+                ok "Incus client available: ${incus_version}"
+                if incus info >/dev/null 2>&1; then
+                    ok "Incus daemon is reachable (read-only info)"
+                else
+                    warn "Incus daemon is not reachable for this user"
+                    failed=1
+                fi
+            else
+                warn "Incus CLI is not installed"
+                failed=1
+            fi
+
+            if command -v qemu-system-aarch64 >/dev/null 2>&1; then
+                ok "QEMU AArch64 emulator available"
+            else
+                warn "qemu-system-aarch64 is missing; install it in the future workload image"
+            fi
+
+            if [[ -e /dev/kvm ]]; then
+                if [[ -r /dev/kvm && -w /dev/kvm ]]; then
+                    ok "/dev/kvm exists and is accessible to the current user (not passed to Incus)"
+                else
+                    warn "/dev/kvm exists but is not accessible to the current user; emulation may be required"
+                fi
+            else
+                info "/dev/kvm is absent; hardware acceleration is unavailable, emulation may be possible"
+            fi
+
+            if [[ -r /proc/meminfo ]]; then
+                mem_kib="$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"
+                avail_kib="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)"
+                info "Host memory: $((mem_kib / 1024)) MiB total; $((avail_kib / 1024)) MiB available"
+                if (( avail_kib < 4 * 1024 * 1024 )); then
+                    warn "Less than 4 GiB memory is currently available"
+                fi
+            else
+                warn "Host memory information unavailable"
+            fi
+
+            disk_avail="$(df -Pk "${HOME}" 2>/dev/null | awk 'NR==2 {print $4}')"
+            if [[ "$disk_avail" =~ ^[0-9]+$ ]]; then
+                info "Available space on HOME filesystem: $((disk_avail / 1024 / 1024)) GiB"
+                if (( disk_avail < 20 * 1024 * 1024 )); then
+                    warn "Less than 20 GiB free on HOME filesystem"
+                fi
+            else
+                warn "Could not determine available disk space"
+            fi
+
+            echo ""
+            info "This command did not create, start, stop, or modify any Incus instance."
+            info "No images were downloaded; no host devices or paths were exposed."
+            (( failed == 0 )) || return 1
+            ;;
+        help|--help|-h)
+            cat <<EOF
+Usage: imt ios <subcommand>
+
+Subcommands:
+  profile    Print a conservative Incus profile YAML document to stdout
+  preflight  Run read-only host/Incus readiness checks (no instance changes)
+
+The iOS lane is experimental. Docker-eyeOS is source provenance only;
+Docker CLI/daemon/Compose/Dockerfile execution are not used.
+EOF
+            ;;
+        *) die "Unknown ios subcommand: ${subcmd}. Run: imt ios help" ;;
+    esac
+}
+
 # ── Dispatch ──────────────────────────────────────────────────────────────────
 
 # ── host-exec ─────────────────────────────────────────────────────────────────
@@ -3343,7 +3459,7 @@ _imt_completion() {
     prev="${COMP_WORDS[COMP_CWORD-1]}"
     words="${COMP_WORDS[*]}"
 
-    local top_cmds="image vm cloud-sync demo winesapos tui dashboard profiles publish setup-rootless update doctor config completion version help"
+    local top_cmds="image vm cloud-sync demo winesapos ios tui dashboard profiles publish setup-rootless update doctor config completion version help"
 
     if [[ $COMP_CWORD -eq 1 ]]; then
         COMPREPLY=( $(compgen -W "$top_cmds" -- "$cur") )
@@ -3351,6 +3467,9 @@ _imt_completion() {
     fi
 
     case "$prev" in
+        ios)
+            COMPREPLY=( $(compgen -W "profile preflight help" -- "$cur") )
+            ;;
         vm)
             COMPREPLY=( $(compgen -W "create start stop status console shell snapshot export import fleet monitor net usb gpu template backup restore assemble delete list upgrade disk help" -- "$cur") )
             ;;
@@ -3388,6 +3507,7 @@ _imt() {
                 'cloud-sync[Sync backups to cloud storage]' \
                 'demo[Manage incus-demo-server]' \
                 'winesapos[Manage winesapOS VMs]' \
+                'ios[Inspect Incus-native iOS/XNU research lane]' \
                 'tui[Launch terminal UI]' \
                 'dashboard[Launch web dashboard]' \
                 'profiles[Manage Incus profiles]' \
@@ -3402,6 +3522,7 @@ _imt() {
             ;;
         args)
             case ${words[2]} in
+                ios) _values 'subcommand' profile preflight help ;;
                 vm) _values 'subcommand' create start stop status console shell snapshot export import fleet monitor net usb gpu template backup restore assemble delete list upgrade disk help ;;
                 publish) _values 'subcommand' create list delete help ;;
                 profiles) _values 'subcommand' list show install diff apply remove help ;;
@@ -3416,8 +3537,9 @@ ZSH_COMPLETION
         fish)
             cat <<'FISH_COMPLETION'
 # imt fish completion
-set -l top_cmds image vm cloud-sync demo winesapos tui dashboard profiles publish setup-rootless update doctor config completion version help
+set -l top_cmds image vm cloud-sync demo winesapos ios tui dashboard profiles publish setup-rootless update doctor config completion version help
 complete -c imt -f -n '__fish_use_subcommand' -a "$top_cmds"
+complete -c imt -f -n '__fish_seen_subcommand_from ios' -a 'profile preflight help'
 complete -c imt -f -n '__fish_seen_subcommand_from vm'      -a 'create start stop status console shell snapshot export import fleet monitor net usb gpu template backup restore assemble delete list upgrade disk help'
 complete -c imt -f -n '__fish_seen_subcommand_from publish'  -a 'create list delete help'
 complete -c imt -f -n '__fish_seen_subcommand_from profiles' -a 'list show install diff apply remove help'
@@ -3434,6 +3556,7 @@ main() {
     local cmd="${1:-help}"; shift || true
     case "$cmd" in
         image)          cmd_image      "$@" ;;
+        ios)            cmd_ios         "$@" ;;
         vm)             cmd_vm         "$@" ;;
         cloud-sync)     cmd_cloud_sync "$@" ;;
         demo)           cmd_demo       "$@" ;;

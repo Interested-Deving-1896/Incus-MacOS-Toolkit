@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Reference profile for an operator-created iOS/XNU research system container.
+# This file is declarative only: the toolkit does not create or apply it.
+# Select and pin an immutable Ubuntu 24.04 cloud-image fingerprint separately.
+
+config:
+  limits.cpu: "4"
+  limits.memory: 8GiB
+  boot.autostart: "false"
+  security.privileged: "false"
+  security.nesting: "false"
+  cloud-init.user-data: |
+    #cloud-config
+    package_update: true
+    package_upgrade: false
+    packages:
+      - qemu-system-arm
+      - qemu-utils
+      - git
+      - build-essential
+      - clang
+      - lld
+      - python3
+      - python3-venv
+      - pkg-config
+      - libglib2.0-dev
+      - libpixman-1-dev
+      - libslirp-dev
+      - libfdt-dev
+      - libncurses-dev
+      - flex
+      - bison
+      - bc
+      - cpio
+      - rsync
+      - unzip
+      - ca-certificates
+
+devices:
+  eth0:
+    type: nic
+    network: incusbr0
+
+description: "Experimental iOS/XNU QEMU toolchain; unprivileged, no nesting, no KVM passthrough"

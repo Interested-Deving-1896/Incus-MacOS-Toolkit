@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Incus-MacOS-Toolkit/blob/main/macos-vm/ios/provisioning/qualification-lock.schema.json",
+  "title": "IMT iOS toolchain qualification lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "platform",
+    "provider",
+    "target",
+    "image",
+    "package_source",
+    "toolchain",
+    "source",
+    "qualification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "platform": {
+      "const": "ios"
+    },
+    "provider": {
+      "const": "incus-qemu-xnu"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distribution",
+        "release",
+        "architecture"
+      ],
+      "properties": {
+        "distribution": {
+          "const": "ubuntu"
+        },
+        "release": {
+          "const": "24.04"
+        },
+        "architecture": {
+          "enum": [
+            "aarch64",
+            "x86_64",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fingerprint",
+        "source"
+      ],
+      "properties": {
+        "fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "package_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_uri",
+        "snapshot_date",
+        "package_versions"
+      ],
+      "properties": {
+        "snapshot_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "snapshot_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "package_versions": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9][a-z0-9+.-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qemu_system_arm_version",
+        "qemu_binary_architecture"
+      ],
+      "properties": {
+        "qemu_system_arm_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "qemu_binary_architecture": {
+          "enum": [
+            "aarch64",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xnu_repository",
+        "xnu_revision",
+        "qemu_repository",
+        "qemu_revision"
+      ],
+      "properties": {
+        "xnu_repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "xnu_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "qemu_repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qemu_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "runtime_boot",
+        "evidence_revision",
+        "notes"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not-qualified",
+            "offline-only",
+            "runtime-qualified",
+            "failed"
+          ]
+        },
+        "runtime_boot": {
+          "enum": [
+            "not-run",
+            "passed",
+            "failed"
+          ]
+        },
+        "evidence_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "qualification"
+        ],
+        "properties": {
+          "qualification": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "runtime-qualified"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "qualification": {
+            "required": [
+              "runtime_boot",
+              "evidence_revision"
+            ],
+            "properties": {
+              "runtime_boot": {
+                "const": "passed"
+              },
+              "evidence_revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              }
+            }
+          },
+          "image": {
+            "required": [
+              "fingerprint"
+            ],
+            "properties": {
+              "fingerprint": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "package_source": {
+            "required": [
+              "snapshot_uri",
+              "snapshot_date",
+              "package_versions"
+            ],
+            "properties": {
+              "snapshot_uri": {
+                "type": "string",
+                "format": "uri"
+              },
+              "snapshot_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "package_versions": {
+                "type": "object",
+                "minProperties": 1
+              }
+            }
+          },
+          "toolchain": {
+            "required": [
+              "qemu_system_arm_version",
+              "qemu_binary_architecture"
+            ],
+            "properties": {
+              "qemu_system_arm_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "qemu_binary_architecture": {
+                "const": "aarch64"
+              }
+            }
+          },
+          "source": {
+            "required": [
+              "xnu_repository",
+              "xnu_revision",
+              "qemu_repository",
+              "qemu_revision"
+            ],
+            "properties": {
+              "xnu_repository": {
+                "type": "string",
+                "minLength": 1
+              },
+              "xnu_revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "qemu_repository": {
+                "type": "string",
+                "minLength": 1
+              },
+              "qemu_revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+name: Validate Config Workflow Syntax
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/validate-config.yml
+      - .github/workflows/validate-config-workflow-syntax.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/validate-config.yml
+      - .github/workflows/validate-config-workflow-syntax.yml
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # ratchet:actions/checkout@v7
+      - name: Install workflow schema validator
+        run: npm install --global gavi --quiet
+      - name: Validate Validate Config workflow
+        run: gavi workflow .github/workflows/validate-config.yml
