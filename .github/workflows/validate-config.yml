@@ -366,7 +366,16 @@ jobs:
       - name: Detect Python test inventory
         id: test-inventory
         run: |
-          if [[ -d tests ]] && find tests -type f | grep -E '(^|/)(test_.*|.*_test)\.py
+          if [[ -d tests ]] && find tests -type f -name 'test_*.py' -print -quit | grep -q .; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "No Python test suite is present; pytest is not applicable to this repository yet."
+          fi
+
+      - name: Run tests
+        if: steps.test-inventory.outputs.available == 'true'
+        run: python3 -m pytest tests/ -v --tb=short
 
       - name: Build read-only README fleet inventory
         run: |
@@ -419,7 +428,7 @@ jobs:
       - name: Detect config YAML inventory
         id: config-inventory
         run: |
-          if [[ -d config ]] && find config -maxdepth 1 -type f | grep -E '\.ya?ml$' -m 1 >/dev/null; then
+          if [[ -d config ]] && find config -maxdepth 1 -type f -name '*.yml' -print -quit | grep -q .; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
@@ -429,7 +438,7 @@ jobs:
       - name: Lint config YAML files
         if: steps.config-inventory.outputs.available == 'true'
         run: |
-          mapfile -t config_files < <(find config -maxdepth 1 -type f | grep -E '\.ya?ml$' | sort)
+          mapfile -t config_files < <(find config -maxdepth 1 -type f -name '*.yml' | sort)
           yamllint -c .yamllint.yml "${config_files[@]}"
 
       - name: Write summary
