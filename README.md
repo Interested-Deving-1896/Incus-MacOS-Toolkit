@@ -69,7 +69,7 @@ cd Incus-MacOS-Toolkit
 <!-- AI:start:ci -->
 The repository includes the following GitHub Actions workflows for Continuous Integration:
 
-README rendering is checked with `scripts/check-readme-render.sh`; its mobile/cross-engine regression helper is `scripts/tests/test-check-readme-render-mobile.sh` and is rerun when either the checker or its badge-registry dependencies change.
+README rendering is checked with `scripts/check-readme-render.sh`; its mobile/cross-engine regression helper is `scripts/tests/test-check-readme-render-mobile.sh` and is rerun when the README, checker, regression helper, or badge-registry dependencies change.
 
 1. **`btrfs-devel-sync.yml`**
    - **Purpose**: Syncs the `btrfs-devel` directory with the upstream `kdave/btrfs-devel` repository to keep the source reference up to date.
