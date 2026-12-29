@@ -12,6 +12,11 @@ on:
   push:
     paths:
       - 'README.md'
+      - 'scripts/check-readme-render.sh'
+      - 'scripts/tests/test-check-readme-render-mobile.sh'
+      - 'scripts/includes/readme-badges.sh'
+      - 'scripts/agent-badge-registry.py'
+      - 'config/ai-agent-badges.json'
   # README update completions are aggregated by workflow-completion-router.yml.
   workflow_dispatch:
     inputs:
