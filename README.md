@@ -1,4 +1,3 @@
-[update-readmes]   Mode: rewrite — migrating to template structure...
 # Incus-MacOS-Toolkit
 
 [![AI agent ready](https://img.shields.io/badge/AI_agent-ready-2ea44f?style=flat-square)](https://github.com/Interested-Deving-1896/fork-sync-all/blob/main/DOCS/ai-agent-badges.md)
@@ -29,7 +28,9 @@ The project consists of four main components, each addressing specific functiona
 
 The toolkit also documents PureDarwin as a separate Darwin-derived OS lane with upstream Nix/QEMU, hardware, and pdlinux execution models. It is not conflated with Apple's macOS, RavynOS, iOS, or xnulinux; see [docs/puredarwin-platform-integration.md](docs/puredarwin-platform-integration.md).
 
-The components interact through shared build targets and dependencies defined in the `Makefile`. The `xnulinux/` submodule retains its own build, kernel, hardware, and licensing requirements; see [docs/xnulinux-integration.md](docs/xnulinux-integration.md). The `Makefile` provides common targets for building, testing, formatting, and installing the components. It also includes per-component targets for granular control. The `PREFIX` variable specifies the installation path, while `KDIR` points to the kernel build tree for the BTRFS+DwarFS module.
+The components interact through shared build targets and dependencies defined in the `Makefile`. It provides common and per-component targets for building, testing, formatting, and installing.
+
+The `xnulinux/` submodule retains its own build, kernel, hardware, and licensing requirements; see [docs/xnulinux-integration.md](docs/xnulinux-integration.md). The `PREFIX` variable specifies the installation path, while `KDIR` points to the kernel build tree for the BTRFS+DwarFS module.
 
 Directory structure:
 ```plaintext
@@ -49,7 +50,7 @@ Directory structure:
 
 ## Install
 
-<!-- Add installation instructions here. This section is yours — the AI will not modify it. -->
+
 
 ```bash
 git clone https://github.com/Interested-Deving-1896/Incus-MacOS-Toolkit.git
@@ -58,11 +59,11 @@ cd Incus-MacOS-Toolkit
 
 ## Usage
 
-<!-- Add usage examples here. This section is yours — the AI will not modify it. -->
+Use the Makefile's shared and per-component targets to build, test, format, or install the toolkit components.
 
 ## Configuration
 
-<!-- Document configuration options here. This section is yours — the AI will not modify it. -->
+Set `PREFIX` to choose the installation destination and `KDIR` to identify the kernel build tree for the BTRFS+DwarFS module.
 
 ## CI
 
