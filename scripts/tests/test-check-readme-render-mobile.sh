@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # test-check-readme-render-mobile.sh — verify mobile/cross-engine checks 13-22
+# Run from the repository root; exercises the shared README badge-builder contract too.
 # Each test creates a minimal README, runs the checker, and asserts the expected
 # warning text appears (or doesn't appear for the clean case).
 
